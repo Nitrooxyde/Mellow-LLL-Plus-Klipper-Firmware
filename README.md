@@ -259,6 +259,15 @@ Measured over a full print (`klippy.log` / MCU stats):
 
 ---
 
+## Known behavior — driver settings lost after a 24 V interruption while USB stays connected
+
+The motor driver (TMC2225) is powered from the 24 V input, the MCU stays alive on USB, and this firmware writes the driver configuration only once after boot. If the 24 V goes away and comes back while USB stays connected — or if USB is connected before the 24 V at power-up — the driver runs on its power-on settings: the motor turns slowly, has no torque, draws more current, and the 24 V supply can go into current limit.
+
+- **Workaround:** after any interruption of the 24 V, do a `FIRMWARE_RESTART` before moving filament; at power-up, have the 24 V present before USB, or together with it.
+- **Fix:** a candidate `buffer.c` that rewrites the driver configuration before every motor start is in **[experimental/tmc-rewrite/](experimental/tmc-rewrite/README.md)**. It has been simulated and compiled, **not flashed on a board**: read its status before using it. The successor project has its own candidate: [Mellow-LLL-Plus-Canonical, experimental/fix10-fix11](https://github.com/Nitrooxyde/Mellow-LLL-Plus-Canonical/tree/main/experimental/fix10-fix11).
+
+---
+
 ## Status / disclaimer
 
 Validated on **one setup** (FLY LLL Buffer Plus, STM32F072CB).

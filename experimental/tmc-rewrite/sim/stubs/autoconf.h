@@ -1,0 +1,4 @@
+#ifndef AUTOCONF_H
+#define AUTOCONF_H
+#define CONFIG_CLOCK_FREQ 48000000
+#endif
